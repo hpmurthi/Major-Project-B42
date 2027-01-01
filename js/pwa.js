@@ -14,7 +14,7 @@ let swRegistration = null;
 export async function registerServiceWorker() {
     if (!('serviceWorker' in navigator)) return null;
     try {
-        swRegistration = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+        swRegistration = await navigator.serviceWorker.register('/service-worker.js', { scope: '/' });
         return swRegistration;
     } catch (err) {
         console.warn('[PWA] Service Worker registration skipped:', err.message);

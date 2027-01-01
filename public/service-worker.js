@@ -1,8 +1,8 @@
-const CACHE_NAME = 'govnav-ai-v1';
+const CACHE_NAME = 'govnav-ai-v2';
 const APP_SHELL = [
     '/',
     '/index.html',
-    '/manifest.webmanifest',
+    '/manifest.json',
     '/icons/icon-192.png',
     '/icons/icon-512.png',
     '/data/schemes.json'

@@ -253,10 +253,10 @@ const server = http.createServer(async (req, res) => {
         const ext = path.extname(filePath).toLowerCase();
         const contentType = MIME_TYPES[ext] || 'application/octet-stream';
         const headers = { 'Content-Type': contentType };
-        if (path.basename(filePath) === 'sw.js') {
+        if (path.basename(filePath) === 'service-worker.js') {
             headers['Service-Worker-Allowed'] = '/';
             headers['Cache-Control'] = 'no-cache, no-store, must-revalidate';
-        } else if (ext === '.html' || ext === '.webmanifest') {
+        } else if (ext === '.html' || path.basename(filePath) === 'manifest.json') {
             headers['Cache-Control'] = 'no-cache';
         }
         res.writeHead(200, headers);
