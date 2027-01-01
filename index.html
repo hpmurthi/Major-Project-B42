@@ -2,12 +2,29 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#003366">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="GovNav AI">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="/icons/icon-192.png">
     <title>GovNavigator AI | Smart Portal</title>
     <link rel="stylesheet" href="/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('gov_nav_theme') === 'light' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
 </head>
 <body>
+    <div id="sidebar-overlay" class="sidebar-overlay no-print"></div>
     <div class="dashboard-wrapper">
         <!-- Sidebar -->
         <aside class="sidebar no-print">
@@ -24,6 +41,7 @@
                 <button class="nav-item" id="export-report" title="Download Report">💾 Export PDF</button>
                 <button class="nav-item" id="whatsapp-share" title="Share via WhatsApp" style="color: #48bb78;">📲 WhatsApp Share</button>
                 <button class="nav-item" id="nav-auth-toggle" style="color: var(--accent); border: 1px dashed rgba(255,153,51,0.3); margin-top: 0.5rem;">🔐 Sign In / Register</button>
+                <button class="nav-item" id="install-app-btn" type="button" style="display: none; color: #fbd38d; border: 1px solid rgba(251,211,141,0.35); margin-top: 0.5rem;">📲 Install App</button>
                 <a href="/admin.html" class="nav-item" style="color: #90cdf4; border: 1px solid rgba(144,205,244,0.25); text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 0.5rem; font-size: 0.85rem;">🛡️ Admin Portal ↗</a>
             </nav>
             <div style="margin-top: auto; padding: 1.5rem;">
@@ -39,10 +57,13 @@
         <!-- Main Content Area -->
         <main class="main-view">
             <header class="top-bar no-print">
+                <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Open menu">☰</button>
                 <div class="search-container">
                     <input type="text" id="smart-search" placeholder="Ask anything... (e.g., 'farmer money', 'college help')">
                 </div>
                 <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" title="Switch Theme">☀️ Light</button>
                     <!-- Notification Bell -->
                     <button id="notif-bell-btn" title="Notifications" style="position:relative; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); color:white; width:40px; height:40px; border-radius:50%; cursor:pointer; font-size:1.1rem; display:flex; align-items:center; justify-content:center; transition:all 0.3s; flex-shrink:0;">
                         🔔
@@ -54,53 +75,56 @@
             </header>
 
             <section id="content-area">
-                <!-- ============= AI WORKFLOW PIPELINE TRACKER ============= -->
+                <!-- ============= STEPS TO GET RECOMMENDED SCHEMES ============= -->
+                <div class="steps-guide-header no-print">
+                    <span>✨ Steps to Get Your Recommended Schemes</span>
+                </div>
                 <div class="workflow-stepper no-print" id="workflow-stepper">
                     <div class="workflow-step active" id="step-1">
                         <div class="step-num">1</div>
                         <div class="step-label">
-                            <strong>User Profile</strong>
-                            <small>Discovery Input</small>
+                            <strong>Share Your Details</strong>
+                            <small>Answer a few quick questions</small>
                         </div>
                     </div>
                     <div class="workflow-arrow">→</div>
                     <div class="workflow-step" id="step-2">
                         <div class="step-num">2</div>
                         <div class="step-label">
-                            <strong>NLP Processing</strong>
-                            <small>Semantic Entity Match</small>
+                            <strong>Enter Occupation</strong>
+                            <small>Type it in your own words</small>
                         </div>
                     </div>
                     <div class="workflow-arrow">→</div>
                     <div class="workflow-step" id="step-3">
                         <div class="step-num">3</div>
                         <div class="step-label">
-                            <strong>Eligibility Matching</strong>
-                            <small>Gov Rule Engine</small>
+                            <strong>Check Eligibility</strong>
+                            <small>We match the right rules</small>
                         </div>
                     </div>
                     <div class="workflow-arrow">→</div>
                     <div class="workflow-step" id="step-4">
                         <div class="step-num">4</div>
                         <div class="step-label">
-                            <strong>Recommendations</strong>
-                            <small>AI Fit Ranking</small>
+                            <strong>Get Matches</strong>
+                            <small>See recommended schemes</small>
                         </div>
                     </div>
                     <div class="workflow-arrow">→</div>
                     <div class="workflow-step" id="step-5">
                         <div class="step-num">5</div>
                         <div class="step-label">
-                            <strong>Scheme Details</strong>
-                            <small>Live Portal Specs</small>
+                            <strong>Check Details</strong>
+                            <small>Benefits & documents needed</small>
                         </div>
                     </div>
                     <div class="workflow-arrow">→</div>
                     <div class="workflow-step" id="step-6">
                         <div class="step-num">6</div>
                         <div class="step-label">
-                            <strong>Application Guidance</strong>
-                            <small>DigiLocker & Centers</small>
+                            <strong>Apply Easily</strong>
+                            <small>Follow guided steps</small>
                         </div>
                     </div>
                 </div>
@@ -182,10 +206,13 @@
                                 🔔 Scheme Updates & Official Notifications
                             </h2>
                             <p style="margin:0.35rem 0 0 0; color:#a0aec0; font-size:0.9rem;">
-                                Real-time announcements, benefit revisions, and portal status updates detected directly from official government links.
+                                Real-time announcements and benefit revisions detected directly from official government links.
                             </p>
                         </div>
                         <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                            <button type="button" class="notif-action-btn enable-alerts-btn" style="padding:8px 14px; font-weight:600;">
+                                🔔 Enable Alerts
+                            </button>
                             <button id="notif-page-refresh" class="notif-action-btn" style="padding:8px 14px; font-weight:600; background:rgba(255,153,51,0.15); border-color:var(--accent); color:var(--accent);">
                                 🔄 Check Portals Now
                             </button>
@@ -203,7 +230,6 @@
                         <button class="notif-filter-btn active" data-filter="all">All Updates (<span id="count-all">0</span>)</button>
                         <button class="notif-filter-btn" data-filter="announcement">📢 Announcements (<span id="count-ann">0</span>)</button>
                         <button class="notif-filter-btn" data-filter="benefit_update">💰 Benefit Updates (<span id="count-ben">0</span>)</button>
-                        <button class="notif-filter-btn" data-filter="portal_live">🌐 Portal Status (<span id="count-live">0</span>)</button>
                     </div>
 
                     <!-- Status banner -->
@@ -322,7 +348,8 @@
                 <h3 style="margin:0; font-size:1.05rem;">Scheme Notifications</h3>
                 <span id="notif-panel-count" style="background:rgba(229,62,62,0.2); color:#fc8181; border:1px solid rgba(229,62,62,0.4); font-size:0.7rem; font-weight:700; padding:2px 8px; border-radius:12px; display:none;">0 new</span>
             </div>
-            <div style="display:flex; gap:0.4rem; align-items:center;">
+            <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
+                <button type="button" class="notif-action-btn enable-alerts-btn" title="Enable device notifications">🔔 Enable Alerts</button>
                 <button id="notif-open-full-btn" class="notif-action-btn" title="Open as full page view">Full Page ↗</button>
                 <button id="notif-mark-all-btn" class="notif-action-btn" title="Mark all read">✔ Read</button>
                 <button id="notif-clear-btn" class="notif-action-btn" style="color:#fc8181;" title="Clear notifications">🗑</button>
@@ -344,6 +371,8 @@
     <!-- ============= TOAST POPUP CONTAINER ============= -->
     <div id="toast-container" style="position:fixed; bottom:1.5rem; right:1.5rem; z-index:9999; display:flex; flex-direction:column; gap:0.6rem; max-width:380px; pointer-events:none;"></div>
 
+    <script type="module" src="/js/theme.js"></script>
+    <script type="module" src="/js/pwa.js"></script>
     <script type="module" src="/main.js"></script>
 
 </body>

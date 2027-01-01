@@ -1,5 +1,7 @@
 import { Chatbot } from './js/chatbot.js';
 import { matchSchemes, searchByKeyword } from './js/engine.js';
+import { createSchemeAssistant, formatAssistantMarkdown, escapeHtml } from './js/assistant.js';
+import { sendNativeNotification } from './js/pwa.js';
 import { t, setLang, currentLang } from './js/i18n.js';
 import { 
     getCurrentUser, 
@@ -472,36 +474,34 @@ const openSchemeModal = (scheme) => {
             <ol style="color: #cbd5e0; padding-left: 1.2rem;">
                 ${(scheme.applicationSteps || ["Submit application form", "Provide documents"]).map(step => `<li style="margin-bottom: 0.5rem">${step}</li>`).join('')}
             </ol>
-            <button id="form-assistant-btn" class="option-btn" style="margin-top: 1rem; width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.5rem; background: rgba(72,187,120,0.1); color: #48bb78; border-color: #48bb78; font-size: 0.9rem;">
+            <button id="form-assistant-btn" class="option-btn" style="margin-top: 1rem; width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.5rem; background: rgba(72,187,120,0.1); color: #48bb78; border: 1px solid #48bb78; font-size: 0.9rem;">
                 🤖 Need help filling the form? Ask the AI Assistant
             </button>
-            <div id="form-assistant-chat" style="display: none; margin-top: 1rem; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; border: 1px solid rgba(72,187,120,0.3);">
-                <div id="fa-history" style="max-height: 150px; overflow-y: auto; margin-bottom: 1rem; font-size: 0.85rem; color: #a0aec0; padding-right: 0.5rem;">
-                    <div style="margin-bottom: 0.5rem; color: #48bb78;"><strong>🤖 AI:</strong> How can I help you with this application? Having trouble understanding a step?</div>
+            <div id="form-assistant-chat" class="fa-chat-box" style="display: none;">
+                <div class="fa-header">
+                    <span>🤖 <strong>GovNav AI Assistant</strong> — <small>${escapeHtml(scheme.name)}</small></span>
                 </div>
-                <div style="display: flex; gap: 0.5rem;">
-                    <input type="text" id="fa-input" style="flex: 1; padding: 0.5rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); background: transparent; color: white; font-size: 0.85rem;" placeholder="Ask about mapping, documents..." />
-                    <button id="fa-send" style="padding: 0.5rem 1rem; background: #48bb78; border: none; border-radius: 4px; color: white; cursor: pointer; font-size: 0.85rem;">Send</button>
+                <div id="fa-chips" class="fa-chips"></div>
+                <div id="fa-history" class="fa-history">
+                    <div class="fa-msg fa-msg-ai">
+                        <strong>🤖 AI:</strong>
+                        <div class="fa-msg-body">Hi! Ask me anything about <strong>${escapeHtml(scheme.name)}</strong> — eligibility, required documents, step-by-step instructions, benefits, deadlines, or how to fix form issues.</div>
+                    </div>
+                </div>
+                <div class="fa-input-row">
+                    <input type="text" id="fa-input" class="fa-input" placeholder="Ask anything about this scheme..." />
+                    <button id="fa-send" class="fa-send-btn">Send</button>
                 </div>
             </div>
         </div>
 
         <div class="detail-section">
-            <h4>📄 Document Checklist & Mock Vault</h4>
-            <div id="doc-checklist" style="background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
-                ${(scheme.requiredDocuments || ["Aadhaar Card", "Income Certificate", "Passport Photo"]).map((doc, i) => `
-                    <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
-                        <input type="checkbox" id="doc-${i}" class="doc-checkbox" style="margin-right: 0.5rem; accent-color: #48bb78; transform: scale(1.2);" disabled>
-                        <label for="doc-${i}" style="color: #cbd5e0;">${doc}</label>
-                    </div>
+            <h4>📄 Documents Required</h4>
+            <ul id="doc-checklist">
+                ${(scheme.requiredDocuments || ["Aadhaar Card", "Income Certificate", "Passport Photo"]).map(doc => `
+                    <li>${doc}</li>
                 `).join('')}
-            </div>
-            <button id="digilocker-btn" class="option-btn" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.5rem; background: #2c5282;">
-                🔒 Sync with Mock DigiLocker Vault
-            </button>
-            <div id="digilocker-status" style="text-align: center; font-size: 0.85rem; margin-top: 0.5rem; color: #48bb78; display: none;">
-                ✅ Verified! All documents retrieved successfully.
-            </div>
+            </ul>
         </div>
 
         ${(() => {
@@ -534,11 +534,22 @@ const openSchemeModal = (scheme) => {
             return '';
         })()}
 
-        <button id="external-link-btn" class="apply-btn" style="background: #4a5568; border: none; font-size: 1rem; width: 100%; text-align: center; cursor: not-allowed; opacity: 0.6; transition: all 0.3s ease;" disabled>
-            Verify Documents to Apply
-        </button>
+        <div class="detail-section">
+            <h4>🔗 Official Applying Link</h4>
+            ${scheme.officialLink ? `
+                <div style="font-size: 0.85rem; margin-bottom: 0.75rem; word-break: break-all;">
+                    <a href="${scheme.officialLink}" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">${scheme.officialLink}</a>
+                </div>
+            ` : ''}
+            <button id="external-link-btn" class="apply-btn" style="margin-top: 0; background: var(--primary); border: none; font-size: 1rem; width: 100%; text-align: center; cursor: pointer; transition: all 0.3s ease;">
+                ${scheme.applicationMode === 'Offline' ? '📍 Locate Nearest Center to Apply' : (scheme.applicationMode === 'Both' ? '📍 Locate Center / Apply Online ↗' : '🌐 Apply Online ↗')}
+            </button>
+        </div>
     `;
     schemeModal.classList.remove('hidden-modal');
+
+    // Track live portal data for AI assistant context
+    let latestLivePortalData = { announcements: [], helplines: [] };
 
     // Live Official Portal Data Fetcher
     const fetchLiveGovData = async (forceRefresh = false) => {
@@ -569,6 +580,13 @@ const openSchemeModal = (scheme) => {
                 if (data.fromCache) detailsMsg += ` <span style="color: #a0aec0;">(cached)</span>`;
                 liveDetails.innerHTML = detailsMsg;
 
+                latestLivePortalData = {
+                    domain: data.domain || '',
+                    httpStatus: data.httpStatus,
+                    announcements: data.announcements || [],
+                    helplines: data.helplines || []
+                };
+
                 if (data.announcements && data.announcements.length > 0) {
                     annContainer.style.display = 'block';
                     annList.innerHTML = data.announcements.map(a => `<div style="margin-bottom: 0.25rem;">• ${a}</div>`).join('');
@@ -581,23 +599,6 @@ const openSchemeModal = (scheme) => {
                     liveHelplines.innerHTML = `📞 <strong>Official Helpline Extracted:</strong> ${data.helplines.join(' | ')}`;
                 }
 
-                // If live detected documents exist, augment checklist
-                if (data.detectedDocuments && data.detectedDocuments.length > 0) {
-                    const docChecklist = document.getElementById('doc-checklist');
-                    if (docChecklist) {
-                        const existingDocs = (scheme.requiredDocuments || []).map(d => d.toLowerCase());
-                        const newDocs = data.detectedDocuments.filter(d => !existingDocs.some(ed => ed.includes(d.toLowerCase())));
-                        newDocs.forEach((doc, idx) => {
-                            const div = document.createElement('div');
-                            div.style.cssText = "display: flex; align-items: center; margin-bottom: 0.5rem; color: #48bb78;";
-                            div.innerHTML = `
-                                <input type="checkbox" id="live-doc-${idx}" class="doc-checkbox" style="margin-right: 0.5rem; accent-color: #48bb78; transform: scale(1.2);" disabled>
-                                <label for="live-doc-${idx}">⚡ ${doc} <small style="background: rgba(72,187,120,0.2); padding: 2px 6px; border-radius: 4px; font-size: 0.7rem;">Live Extracted</small></label>
-                            `;
-                            docChecklist.appendChild(div);
-                        });
-                    }
-                }
             } else {
                 liveTitle.innerHTML = `⚠️ Official Portal Contacted: <span style="color: #f6ad55;">${data.domain || 'Gov Portal'}</span>`;
                 liveBadge.className = 'live-badge offline';
@@ -619,18 +620,62 @@ const openSchemeModal = (scheme) => {
         liveRefreshBtn.onclick = () => fetchLiveGovData(true);
     }
 
-    const digilockerBtn = document.getElementById('digilocker-btn');
     const applyBtn = document.getElementById('external-link-btn');
     const locationFinder = document.getElementById('location-finder');
 
-    // Form Assistant Logic
+    // Form Assistant Logic (Smart Context-Aware AI)
     const faBtn = document.getElementById('form-assistant-btn');
     const faChat = document.getElementById('form-assistant-chat');
+    const faChips = document.getElementById('fa-chips');
     const faHistory = document.getElementById('fa-history');
     const faInput = document.getElementById('fa-input');
     const faSend = document.getElementById('fa-send');
 
-    if (faBtn) {
+    if (faBtn && faChat && faHistory && faInput && faSend) {
+        const assistant = createSchemeAssistant({
+            scheme,
+            userProfile,
+            getLiveData: () => latestLivePortalData
+        });
+
+        const sendQuestion = async (rawText) => {
+            const q = (rawText ?? faInput.value).trim();
+            if (!q) return;
+            faInput.value = '';
+            faSend.disabled = true;
+
+            const userDiv = document.createElement('div');
+            userDiv.className = 'fa-msg fa-msg-user';
+            userDiv.innerHTML = `<strong>You:</strong> <div class="fa-msg-body">${escapeHtml(q)}</div>`;
+            faHistory.appendChild(userDiv);
+
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'fa-msg fa-msg-ai fa-typing';
+            typingDiv.innerHTML = `<strong>🤖 AI:</strong> <div class="fa-msg-body">Thinking<span class="fa-dots">...</span></div>`;
+            faHistory.appendChild(typingDiv);
+            faHistory.scrollTop = faHistory.scrollHeight;
+
+            const start = Date.now();
+            const result = await assistant.ask(q);
+            const waitMs = Math.max(0, 280 - (Date.now() - start));
+            if (waitMs > 0) await new Promise(r => setTimeout(r, waitMs));
+
+            typingDiv.classList.remove('fa-typing');
+            typingDiv.innerHTML = `<strong>🤖 ${escapeHtml(result.source)}:</strong> <div class="fa-msg-body">${formatAssistantMarkdown(result.text)}</div>`;
+            faHistory.scrollTop = faHistory.scrollHeight;
+            faSend.disabled = false;
+            faInput.focus();
+        };
+
+        if (faChips) {
+            faChips.innerHTML = assistant.suggestions
+                .map(s => `<button type="button" class="fa-chip">${escapeHtml(s)}</button>`)
+                .join('');
+            faChips.querySelectorAll('.fa-chip').forEach(chip => {
+                chip.onclick = () => sendQuestion(chip.textContent);
+            });
+        }
+
         faBtn.onclick = () => {
             faBtn.style.display = 'none';
             faChat.style.display = 'block';
@@ -644,75 +689,35 @@ const openSchemeModal = (scheme) => {
             }
         };
 
-        const generateFAIAnswer = (query) => {
-            query = query.toLowerCase();
-            if (query.includes('document') || query.includes('certificate')) return "For documents, ensure you bring both original and xerox (photocopy) copies. The officials usually verify the original and take the xerox.";
-            if (query.includes('form') || query.includes('fill')) return "Take your time filling out the form. If a section doesn't apply to you, write 'N/A' (Not Applicable). Always use block (capital) black ink letters.";
-            if (query.includes('sign') || query.includes('thumb')) return "You can either sign or provide a thumb impression. In rural centers, a left-hand thumb impression is completely acceptable if you cannot sign.";
-            if (query.includes('where') || query.includes('map') || query.includes('go')) return "Look at the map below! It shows the nearest facilities to you based on your location data once you verify your documents.";
-            return "That's a good question. When you visit the center or portal, look for the 'Help Desk' or 'May I Help You' section. They will guide you precisely on this matter.";
-        };
-
-        faSend.onclick = () => {
-            if (!faInput.value.trim()) return;
-            const q = faInput.value.trim();
-            faInput.value = '';
-            
-            faHistory.innerHTML += `<div style="margin-bottom: 0.5rem; color: white;"><strong>You:</strong> ${q}</div>`;
-            faHistory.scrollTop = faHistory.scrollHeight;
-            
-            setTimeout(() => {
-                const ans = generateFAIAnswer(q);
-                faHistory.innerHTML += `<div style="margin-bottom: 0.5rem; color: #48bb78;"><strong>🤖 AI:</strong> ${ans}</div>`;
-                faHistory.scrollTop = faHistory.scrollHeight;
-            }, 600);
-        };
-        faInput.onkeypress = (e) => { if (e.key === 'Enter') faSend.onclick(); };
+        faSend.onclick = () => sendQuestion();
+        faInput.onkeypress = (e) => { if (e.key === 'Enter') sendQuestion(); };
     }
 
-    digilockerBtn.onclick = () => {
-        setWorkflowStep(6);
-        const s6Pill = document.getElementById('step-6-status-pill');
-        if (s6Pill) {
-            s6Pill.innerHTML = '🎯 <strong style="color: #48bb78;">Step 6: Application Guidance Active</strong>';
-            s6Pill.style.borderColor = '#48bb78';
-            s6Pill.style.background = 'rgba(72,187,120,0.15)';
-        }
-        digilockerBtn.innerHTML = "🔄 Syncing with DigiLocker...";
-        setTimeout(() => {
-            document.querySelectorAll('.doc-checkbox').forEach(cb => {
-                cb.checked = true;
-            });
-            digilockerBtn.style.display = 'none';
-            document.getElementById('digilocker-status').style.display = 'block';
-            
-            // Enable Apply button
-            applyBtn.disabled = false;
-            applyBtn.style.cursor = 'pointer';
-            applyBtn.style.opacity = '1';
-            applyBtn.style.background = 'var(--primary)';
-            applyBtn.innerHTML = scheme.applicationMode === 'Offline' ? 'Locate Nearest Center to Apply' : (scheme.applicationMode === 'Both' ? 'Locate Center / Apply Online' : 'Apply Online');
-        }, 1200); // Mock delay for realism
-    };
-
-    applyBtn.onclick = () => {
-        setWorkflowStep(6);
-        if (scheme.applicationMode === 'Offline' || scheme.applicationMode === 'Both') {
-            if (locationFinder && locationFinder.style.display === 'none') {
-                locationFinder.style.display = 'block';
-                // Update button text
-                if (scheme.applicationMode === 'Both') {
-                    applyBtn.innerHTML = 'Or Visit Official Portal Now';
-                    applyBtn.onclick = () => openOfficialLink(scheme);
-                } else {
-                    applyBtn.style.display = 'none'; // Only offline, so map is the final destination in the app
-                }
-                setTimeout(() => modalBody.scrollTo({top: modalBody.scrollHeight, behavior: 'smooth'}), 100);
-                return;
+    if (applyBtn) {
+        applyBtn.onclick = () => {
+            setWorkflowStep(6);
+            const s6Pill = document.getElementById('step-6-status-pill');
+            if (s6Pill) {
+                s6Pill.innerHTML = '🎯 <strong style="color: #48bb78;">Step 6: Application Guidance Active</strong>';
+                s6Pill.style.borderColor = '#48bb78';
+                s6Pill.style.background = 'rgba(72,187,120,0.15)';
             }
-        }
-        openOfficialLink(scheme);
-    };
+            if (scheme.applicationMode === 'Offline' || scheme.applicationMode === 'Both') {
+                if (locationFinder && locationFinder.style.display === 'none') {
+                    locationFinder.style.display = 'block';
+                    if (scheme.applicationMode === 'Both') {
+                        applyBtn.innerHTML = '🌐 Open Official Portal Now ↗';
+                        applyBtn.onclick = () => openOfficialLink(scheme);
+                    } else {
+                        applyBtn.style.display = 'none';
+                    }
+                    setTimeout(() => modalBody.scrollTo({top: modalBody.scrollHeight, behavior: 'smooth'}), 100);
+                    return;
+                }
+            }
+            openOfficialLink(scheme);
+        };
+    }
 };
 
 const openOfficialLink = (scheme) => {
@@ -1771,6 +1776,10 @@ const onNewNotificationsArrived = (newNotifs) => {
     // Show toast for each new notification (max 3 at once)
     newNotifs.slice(0, 3).forEach((n, idx) => {
         setTimeout(() => showToast(n), idx * 700);
+    });
+    // Also send native OS / mobile device notification if user enabled alerts (max 2)
+    newNotifs.slice(0, 2).forEach((n) => {
+        sendNativeNotification(n);
     });
     const statusMsg = `✅ Last checked: ${new Date().toLocaleTimeString('en-IN')} — ${newNotifs.length} new update(s) detected`;
     if (notifPollingStatus) notifPollingStatus.textContent = statusMsg;

@@ -2,10 +2,22 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#003366">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="/icons/icon-192.png">
     <title>GovNav Admin Console | Welfare & Schemes Administration</title>
     <link rel="stylesheet" href="/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('gov_nav_theme') === 'light' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
     <style>
         :root {
             --admin-primary: #004b87;
@@ -572,6 +584,168 @@
         }
 
         .hidden { display: none !important; }
+
+        /* Light Theme Overrides (Admin Portal) */
+        [data-theme="light"] body {
+            background: #f1f5f9 !important;
+            color: #0f172a !important;
+        }
+        [data-theme="light"] .admin-wrapper {
+            background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%) !important;
+            color: #0f172a !important;
+        }
+        [data-theme="light"] .admin-nav {
+            background: rgba(255, 255, 255, 0.96) !important;
+            border-bottom: 1px solid #cbd5e1 !important;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+        }
+        [data-theme="light"] .admin-logo {
+            color: #0f172a;
+        }
+        [data-theme="light"] .admin-nav a {
+            color: #0f172a !important;
+            background: #f1f5f9 !important;
+            border: 1px solid #cbd5e1 !important;
+        }
+        [data-theme="light"] .admin-tab-nav {
+            border-bottom-color: #cbd5e1;
+        }
+        [data-theme="light"] .admin-tab-btn {
+            color: #475569;
+        }
+        [data-theme="light"] .admin-tab-btn:hover {
+            color: #0f172a;
+            background: rgba(15, 23, 42, 0.06);
+        }
+        [data-theme="light"] .admin-tab-btn.active {
+            color: #ffffff;
+        }
+        [data-theme="light"] .tab-counter {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(15, 23, 42, 0.15);
+            color: inherit;
+        }
+        [data-theme="light"] .kpi-card,
+        [data-theme="light"] .admin-controls-card,
+        [data-theme="light"] .scheme-admin-card,
+        [data-theme="light"] .citizen-card {
+            background: #ffffff !important;
+            border-color: #e2e8f0 !important;
+            color: #0f172a !important;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06) !important;
+        }
+        [data-theme="light"] .kpi-value,
+        [data-theme="light"] .demographic-pill strong,
+        [data-theme="light"] .scheme-admin-card h3,
+        [data-theme="light"] .citizen-card h3 {
+            color: #0f172a !important;
+        }
+        [data-theme="light"] .kpi-title,
+        [data-theme="light"] .kpi-subtitle,
+        [data-theme="light"] .admin-wrapper p,
+        [data-theme="light"] .admin-wrapper label,
+        [data-theme="light"] #admin-email-display {
+            color: #475569 !important;
+        }
+        [data-theme="light"] .admin-search-input,
+        [data-theme="light"] .admin-select,
+        [data-theme="light"] .form-group-admin input[type="text"],
+        [data-theme="light"] .form-group-admin input[type="number"],
+        [data-theme="light"] .form-group-admin input[type="url"],
+        [data-theme="light"] .form-group-admin input[type="email"],
+        [data-theme="light"] .form-group-admin input[type="password"],
+        [data-theme="light"] .form-group-admin select,
+        [data-theme="light"] .form-group-admin textarea {
+            background: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        [data-theme="light"] .admin-select option,
+        [data-theme="light"] .form-group-admin select option {
+            background: #ffffff;
+            color: #0f172a;
+        }
+        [data-theme="light"] .demographic-pill,
+        [data-theme="light"] .quick-occ-pill {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+            color: #334155;
+        }
+        [data-theme="light"] .btn-export {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+            color: #0f172a;
+        }
+        [data-theme="light"] .btn-export:hover {
+            background: #e2e8f0;
+        }
+        [data-theme="light"] .btn-edit {
+            color: #0369a1;
+            border-color: #38bdf8;
+        }
+        [data-theme="light"] .btn-bulletin {
+            color: #b45309;
+            border-color: #f59e0b;
+        }
+        [data-theme="light"] .btn-delete {
+            color: #b91c1c;
+        }
+        [data-theme="light"] .admin-modal-box {
+            background: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+            box-shadow: 0 25px 60px rgba(15, 23, 42, 0.25) !important;
+        }
+        [data-theme="light"] .admin-modal-header,
+        [data-theme="light"] .admin-modal-footer {
+            background: #f8fafc !important;
+            border-color: #e2e8f0 !important;
+        }
+        [data-theme="light"] .gazette-callout-box {
+            background: #f0f9ff !important;
+            border-color: #bae6fd !important;
+        }
+        [data-theme="light"] .gazette-callout-box p {
+            color: #334155 !important;
+        }
+        [data-theme="light"] .toast-admin-feedback {
+            background: #ffffff !important;
+            color: #0f172a !important;
+        }
+
+        /* Responsive Mobile Admin Layout */
+        @media (max-width: 768px) {
+            .admin-nav {
+                padding: 0.75rem 1rem;
+                flex-wrap: wrap;
+                gap: 0.75rem;
+            }
+            .admin-brand {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            .admin-search-input {
+                width: 100% !important;
+            }
+            .schemes-grid,
+            .form-grid-2,
+            .form-grid-3 {
+                grid-template-columns: 1fr !important;
+            }
+            .admin-tab-nav {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .admin-controls-card {
+                padding: 1rem;
+            }
+            .admin-modal-box {
+                max-height: 94vh;
+            }
+            .admin-modal-body {
+                padding: 1rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -583,6 +757,7 @@
                 <div class="admin-badge">Admin Governance Console</div>
             </div>
             <div style="display: flex; align-items: center; gap: 1rem;">
+                <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" title="Switch Theme">☀️ Light</button>
                 <a href="/" target="_blank" style="color: #cbd5e0; text-decoration: none; font-size: 0.88rem; display: flex; align-items: center; gap: 0.4rem; padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,0.06);">
                     🌐 Citizen Portal ↗
                 </a>
@@ -1091,7 +1266,6 @@
                                 <select id="form-bulletin-type">
                                     <option value="benefit_update">💰 Benefit & Provision Revision</option>
                                     <option value="announcement">📢 Policy Announcement / New Launch</option>
-                                    <option value="portal_live">🌐 Official Portal Operational Notice</option>
                                 </select>
                             </div>
                         </div>
@@ -1119,6 +1293,8 @@
     <!-- Toast Feedback Container -->
     <div id="admin-toast-container"></div>
 
+    <script type="module" src="/js/theme.js"></script>
+    <script type="module" src="/js/pwa.js"></script>
     <script type="module" src="/admin.js"></script>
 </body>
 </html>

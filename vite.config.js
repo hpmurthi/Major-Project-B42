@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import { scrapeLiveGovScheme } from './scripts/live_scraper.js';
 import { getAllUsersFromDB, saveOrUpdateUserInDB, deleteUserFromDB, seedInitialUsersDB } from './scripts/user_db.js';
 import { getAllSchemes, saveOrUpdateScheme, deleteSchemeFromDB, getAllOfficialNotifications, saveOfficialNotification } from './scripts/schemes_db.js';
+import { handleAssistantRequest } from './scripts/ai_assistant.js';
 
 import { fileURLToPath } from 'url';
 import path from 'path';
@@ -196,6 +197,26 @@ export default defineConfig({
                 res.statusCode = 400;
                 res.setHeader('Content-Type', 'application/json');
                 res.end(JSON.stringify({ success: false, error: err.message }));
+              }
+            });
+            return;
+          }
+
+          // 10. AI Assistant API (uses Gemini if GEMINI_API_KEY is set, otherwise returns fallback: true)
+          if (parsedUrl.pathname === '/api/assistant' && req.method === 'POST') {
+            let body = '';
+            req.on('data', chunk => { body += chunk; });
+            req.on('end', async () => {
+              try {
+                const payload = JSON.parse(body || '{}');
+                const result = await handleAssistantRequest(payload);
+                res.statusCode = 200;
+                res.setHeader('Content-Type', 'application/json');
+                res.end(JSON.stringify(result));
+              } catch (_) {
+                res.statusCode = 200;
+                res.setHeader('Content-Type', 'application/json');
+                res.end(JSON.stringify({ ok: true, fallback: true }));
               }
             });
             return;

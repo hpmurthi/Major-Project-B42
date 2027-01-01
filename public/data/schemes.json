@@ -1,51 +1,5 @@
 [
   {
-    "id": "test-scheme",
-    "name": "Test Scheme",
-    "category": "Employment",
-    "ministry": "Ministry of Education",
-    "description": "Will get Loan 100000 rupees",
-    "benefits": [
-      "mmmmmmmm"
-    ],
-    "eligibility": {
-      "minAge": 0,
-      "maxAge": 10,
-      "location": "Central",
-      "gender": [
-        "Male",
-        "Female",
-        "Other"
-      ],
-      "caste": [
-        "General",
-        "OBC",
-        "SC",
-        "ST"
-      ],
-      "area": [
-        "Rural",
-        "Urban"
-      ],
-      "occupation": [
-        "Employed",
-        "Teacher"
-      ],
-      "maxIncome": 200000,
-      "disabledOnly": false
-    },
-    "applicationSteps": [
-      "apply"
-    ],
-    "officialLink": "https://www.aicte.gov.in/schemes/students-development-schemes",
-    "applicationMode": "Both",
-    "requiredDocuments": [
-      "apply"
-    ],
-    "deadline": "30-10-2026",
-    "lastUpdated": "16 Oct 2026"
-  },
-  {
     "id": "pradhan-mantri-surya-ghar-muft-bijli-yojana",
     "name": "Pradhan Mantri Surya Ghar: Muft Bijli Yojana",
     "category": "Energy & Infrastructure",

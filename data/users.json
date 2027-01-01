@@ -99,19 +99,6 @@
     "updatedAt": "16 Oct 2026, 02:57 pm",
     "notifications": [
       {
-        "id": "notif_gov_1792142821933_flep",
-        "type": "benefit_update",
-        "schemeId": "test-scheme",
-        "schemeName": "Test Scheme",
-        "schemeCategory": "Employment",
-        "officialLink": "https://www.aicte.gov.in/schemes/students-development-schemes",
-        "title": "📋 Official Scheme Revision: Test Scheme",
-        "body": "Official Welfare Gazette (16 Oct 2026): Age has been updated: Maximum age is 10 Eligible citizens are advised to review the revised guidelines and apply on the official portal.",
-        "timestamp": "16 Oct 2026, 02:57 pm",
-        "isOfficialBulletin": true,
-        "read": false
-      },
-      {
         "id": "notif_gov_1792134998564_i5i2",
         "type": "benefit_update",
         "schemeId": "pradhan-mantri-surya-ghar-muft-bijli-yojana",
@@ -160,19 +147,6 @@
         "title": "📋 Official Scheme Revision: Pradhan Mantri Surya Ghar: Muft Bijli Yojana",
         "body": "Official Welfare Gazette (16 Oct 2026): Official Welfare Gazette (16 Oct 2026): The guidelines, benefits, and operational provisions for 'Pradhan Mantri Surya Ghar: Muft Bijli Yojana' have been revised by the nodal department. Primary benefits: Up to 300 units of free electricity per month; Enhanced subsidy of ₹85,000 directly transferred to beneficiary bank account. Eligible citizens are advised to check guidelines and apply on the official portal. Eligible citizens are advised to review the revised guidelines and apply on the official portal.",
         "timestamp": "16 Oct 2026, 12:40 pm",
-        "isOfficialBulletin": true,
-        "read": false
-      },
-      {
-        "id": "notif_gov_1792134565895_ho2g",
-        "type": "portal_live",
-        "schemeId": "test-scheme",
-        "schemeName": "Test Scheme",
-        "schemeCategory": "Employment",
-        "officialLink": "https://www.aicte.gov.in/schemes/students-development-schemes",
-        "title": "New Update from !!!!!",
-        "body": "Official Welfare Gazette (16 Oct 2026): New update addede Eligible citizens are advised to review the revised guidelines and apply on the official portal.",
-        "timestamp": "16 Oct 2026, 12:39 pm",
         "isOfficialBulletin": true,
         "read": false
       },
@@ -318,19 +292,6 @@
     "updatedAt": "16 Oct 2026, 02:57 pm",
     "notifications": [
       {
-        "id": "notif_gov_1792142821933_flep",
-        "type": "benefit_update",
-        "schemeId": "test-scheme",
-        "schemeName": "Test Scheme",
-        "schemeCategory": "Employment",
-        "officialLink": "https://www.aicte.gov.in/schemes/students-development-schemes",
-        "title": "📋 Official Scheme Revision: Test Scheme",
-        "body": "Official Welfare Gazette (16 Oct 2026): Age has been updated: Maximum age is 10 Eligible citizens are advised to review the revised guidelines and apply on the official portal.",
-        "timestamp": "16 Oct 2026, 02:57 pm",
-        "isOfficialBulletin": true,
-        "read": false
-      },
-      {
         "id": "notif_gov_1792134998564_i5i2",
         "type": "benefit_update",
         "schemeId": "pradhan-mantri-surya-ghar-muft-bijli-yojana",
@@ -379,19 +340,6 @@
         "title": "📋 Official Scheme Revision: Pradhan Mantri Surya Ghar: Muft Bijli Yojana",
         "body": "Official Welfare Gazette (16 Oct 2026): Official Welfare Gazette (16 Oct 2026): The guidelines, benefits, and operational provisions for 'Pradhan Mantri Surya Ghar: Muft Bijli Yojana' have been revised by the nodal department. Primary benefits: Up to 300 units of free electricity per month; Enhanced subsidy of ₹85,000 directly transferred to beneficiary bank account. Eligible citizens are advised to check guidelines and apply on the official portal. Eligible citizens are advised to review the revised guidelines and apply on the official portal.",
         "timestamp": "16 Oct 2026, 12:40 pm",
-        "isOfficialBulletin": true,
-        "read": false
-      },
-      {
-        "id": "notif_gov_1792134565895_ho2g",
-        "type": "portal_live",
-        "schemeId": "test-scheme",
-        "schemeName": "Test Scheme",
-        "schemeCategory": "Employment",
-        "officialLink": "https://www.aicte.gov.in/schemes/students-development-schemes",
-        "title": "New Update from !!!!!",
-        "body": "Official Welfare Gazette (16 Oct 2026): New update addede Eligible citizens are advised to review the revised guidelines and apply on the official portal.",
-        "timestamp": "16 Oct 2026, 12:39 pm",
         "isOfficialBulletin": true,
         "read": false
       },
@@ -551,19 +499,6 @@
     "updatedAt": "16 Oct 2026, 02:57 pm",
     "notifications": [
       {
-        "id": "notif_gov_1792142821933_flep",
-        "type": "benefit_update",
-        "schemeId": "test-scheme",
-        "schemeName": "Test Scheme",
-        "schemeCategory": "Employment",
-        "officialLink": "https://www.aicte.gov.in/schemes/students-development-schemes",
-        "title": "📋 Official Scheme Revision: Test Scheme",
-        "body": "Official Welfare Gazette (16 Oct 2026): Age has been updated: Maximum age is 10 Eligible citizens are advised to review the revised guidelines and apply on the official portal.",
-        "timestamp": "16 Oct 2026, 02:57 pm",
-        "isOfficialBulletin": true,
-        "read": false
-      },
-      {
         "id": "notif_gov_1792134998564_i5i2",
         "type": "benefit_update",
         "schemeId": "pradhan-mantri-surya-ghar-muft-bijli-yojana",
@@ -616,19 +551,6 @@
         "read": false
       },
       {
-        "id": "notif_gov_1792134565895_ho2g",
-        "type": "portal_live",
-        "schemeId": "test-scheme",
-        "schemeName": "Test Scheme",
-        "schemeCategory": "Employment",
-        "officialLink": "https://www.aicte.gov.in/schemes/students-development-schemes",
-        "title": "New Update from !!!!!",
-        "body": "Official Welfare Gazette (16 Oct 2026): New update addede Eligible citizens are advised to review the revised guidelines and apply on the official portal.",
-        "timestamp": "16 Oct 2026, 12:39 pm",
-        "isOfficialBulletin": true,
-        "read": false
-      },
-      {
         "id": "notif_gov_1792125825973_3t01",
         "type": "benefit_update",
         "schemeId": "pradhan-mantri-surya-ghar-muft-bijli-yojana",
@@ -657,37 +579,47 @@
     ]
   },
   {
-    "id": "user_1792114389482_oz06c",
+    "id": "user_1792746861412_r272a",
     "name": "Haripriya",
     "email": "plharipriya952@gmail.com",
     "createdAt": "16/10/2026, 7:04:27 am",
-    "lastLogin": "16/10/2026, 1:08:08 pm",
+    "lastLogin": "1/1/2027, 7:34:18 am",
     "profile": {
       "gender": "Female",
       "age": 20,
       "occupation": "Student",
-      "occupationRaw": "Student",
+      "occupationRaw": "I'm working at NIE college",
       "nlpResult": {
-        "raw": "Student",
+        "raw": "I'm working at NIE college",
         "canonical": "Student",
-        "secondaryRoles": [],
+        "secondaryRoles": [
+          "Unemployed"
+        ],
         "isSmallScale": false,
-        "displayName": "Student",
+        "displayName": "Student / Scholar",
         "tags": [
           "student",
-          ""
+          "unemployed",
+          "college"
         ],
-        "confidence": 1,
-        "explanation": "Exact match for Student."
+        "confidence": 0.7999999999999999,
+        "explanation": "Understood as Student / Scholar (Eligible for Post-Matric Scholarships, Free Coaching & Fellowship Schemes)"
       },
-      "income": 50000,
+      "income": 100000,
       "location": "Karnataka",
-      "district": "mysuru",
+      "district": "Mysuru",
       "disabled": "No",
-      "caste": "General",
-      "area": "Rural"
+      "caste": "OBC",
+      "area": "Urban"
     },
     "eligibleSchemes": [
+      {
+        "id": "nsp-post-matric",
+        "name": "National Scholarship - Post-Matric",
+        "category": "Education",
+        "officialLink": "https://scholarships.gov.in/",
+        "applicationMode": "Online"
+      },
       {
         "id": "pragati-scholarship",
         "name": "AICTE Pragati Scholarship for Girls",
@@ -766,11 +698,11 @@
         "applicationMode": "Both"
       },
       {
-        "id": "pm-awas-yojana-gramin",
-        "name": "Pradhan Mantri Awas Yojana (PMAY-G)",
+        "id": "pm-awas-yojana-urban",
+        "name": "Pradhan Mantri Awas Yojana (PMAY-U)",
         "category": "Housing",
-        "officialLink": "https://pmayg.nic.in/",
-        "applicationMode": "Offline"
+        "officialLink": "https://pmay-urban.gov.in/",
+        "applicationMode": "Both"
       },
       {
         "id": "karnataka-anna-bhagya",
@@ -778,6 +710,13 @@
         "category": "Food Security",
         "officialLink": "https://ahara.kar.nic.in/",
         "applicationMode": "Offline"
+      },
+      {
+        "id": "ka-vidyasiri",
+        "name": "Vidyasiri Scheme",
+        "category": "Education",
+        "officialLink": "https://karepass.cgg.gov.in/",
+        "applicationMode": "Online"
       },
       {
         "id": "pm-jan-aushadhi",
@@ -805,13 +744,6 @@
         "name": "Atal Pension Yojana (APY)",
         "category": "Finance",
         "officialLink": "https://npscra.nsdl.co.in/scheme-details.php",
-        "applicationMode": "Offline"
-      },
-      {
-        "id": "mgnrega",
-        "name": "MGNREGA",
-        "category": "Employment",
-        "officialLink": "https://nrega.nic.in/",
         "applicationMode": "Offline"
       },
       {
@@ -843,22 +775,9 @@
         "applicationMode": "Online"
       }
     ],
-    "eligibleSchemesCount": 22,
-    "updatedAt": "16 Oct 2026, 02:57 pm",
+    "eligibleSchemesCount": 23,
+    "updatedAt": "1/1/2027, 7:34:18 am",
     "notifications": [
-      {
-        "id": "notif_gov_1792142821933_flep",
-        "type": "benefit_update",
-        "schemeId": "test-scheme",
-        "schemeName": "Test Scheme",
-        "schemeCategory": "Employment",
-        "officialLink": "https://www.aicte.gov.in/schemes/students-development-schemes",
-        "title": "📋 Official Scheme Revision: Test Scheme",
-        "body": "Official Welfare Gazette (16 Oct 2026): Age has been updated: Maximum age is 10 Eligible citizens are advised to review the revised guidelines and apply on the official portal.",
-        "timestamp": "16 Oct 2026, 02:57 pm",
-        "isOfficialBulletin": true,
-        "read": false
-      },
       {
         "id": "notif_gov_1792134998564_i5i2",
         "type": "benefit_update",
@@ -908,19 +827,6 @@
         "title": "📋 Official Scheme Revision: Pradhan Mantri Surya Ghar: Muft Bijli Yojana",
         "body": "Official Welfare Gazette (16 Oct 2026): Official Welfare Gazette (16 Oct 2026): The guidelines, benefits, and operational provisions for 'Pradhan Mantri Surya Ghar: Muft Bijli Yojana' have been revised by the nodal department. Primary benefits: Up to 300 units of free electricity per month; Enhanced subsidy of ₹85,000 directly transferred to beneficiary bank account. Eligible citizens are advised to check guidelines and apply on the official portal. Eligible citizens are advised to review the revised guidelines and apply on the official portal.",
         "timestamp": "16 Oct 2026, 12:40 pm",
-        "isOfficialBulletin": true,
-        "read": false
-      },
-      {
-        "id": "notif_gov_1792134565895_ho2g",
-        "type": "portal_live",
-        "schemeId": "test-scheme",
-        "schemeName": "Test Scheme",
-        "schemeCategory": "Employment",
-        "officialLink": "https://www.aicte.gov.in/schemes/students-development-schemes",
-        "title": "New Update from !!!!!",
-        "body": "Official Welfare Gazette (16 Oct 2026): New update addede Eligible citizens are advised to review the revised guidelines and apply on the official portal.",
-        "timestamp": "16 Oct 2026, 12:39 pm",
         "isOfficialBulletin": true,
         "read": false
       },
@@ -1096,20 +1002,203 @@
     ],
     "eligibleSchemesCount": 15,
     "updatedAt": "16/10/2026, 8:02:43 pm",
-    "notifications": [
+    "notifications": []
+  },
+  {
+    "id": "user_1798769152674_4ub30",
+    "name": "Haripriya",
+    "email": "haripriyamurthi176@gmail.com",
+    "createdAt": "1/1/2027, 7:37:14 am",
+    "lastLogin": "1/1/2027, 8:04:31 am",
+    "profile": {
+      "gender": "Female",
+      "age": 21,
+      "occupation": "Student",
+      "occupationRaw": "Student",
+      "nlpResult": {
+        "raw": "Student",
+        "canonical": "Student",
+        "secondaryRoles": [],
+        "isSmallScale": false,
+        "displayName": "Student",
+        "tags": [
+          "student",
+          ""
+        ],
+        "confidence": 1,
+        "explanation": "Exact match for Student."
+      },
+      "income": 25000,
+      "location": "Karnataka",
+      "district": "Pune",
+      "disabled": "No",
+      "caste": "OBC",
+      "area": "Urban"
+    },
+    "eligibleSchemes": [
       {
-        "id": "notif_gov_1792142821933_flep",
-        "type": "benefit_update",
-        "schemeId": "test-scheme",
-        "schemeName": "Test Scheme",
-        "schemeCategory": "Employment",
-        "officialLink": "https://www.aicte.gov.in/schemes/students-development-schemes",
-        "title": "📋 Official Scheme Revision: Test Scheme",
-        "body": "Official Welfare Gazette (16 Oct 2026): Age has been updated: Maximum age is 10 Eligible citizens are advised to review the revised guidelines and apply on the official portal.",
-        "timestamp": "16 Oct 2026, 02:57 pm",
-        "isOfficialBulletin": true,
-        "read": false
+        "id": "nsp-post-matric",
+        "name": "National Scholarship - Post-Matric",
+        "category": "Education",
+        "officialLink": "https://scholarships.gov.in/",
+        "applicationMode": "Online"
+      },
+      {
+        "id": "pragati-scholarship",
+        "name": "AICTE Pragati Scholarship for Girls",
+        "category": "Education",
+        "officialLink": "https://www.aicte-india.org/schemes/students-development-schemes",
+        "applicationMode": "Online"
+      },
+      {
+        "id": "pm-ujjwala",
+        "name": "Pradhan Mantri Ujjwala Yojana (PMUY)",
+        "category": "Social Welfare",
+        "officialLink": "https://www.pmuy.gov.in/",
+        "applicationMode": "Offline"
+      },
+      {
+        "id": "ka-raitha-vidya-nidhi",
+        "name": "Raitha Vidya Nidhi",
+        "category": "Education",
+        "officialLink": "https://ssp.postmatric.karnataka.gov.in/",
+        "applicationMode": "Online"
+      },
+      {
+        "id": "sukanya-samriddhi",
+        "name": "Sukanya Samriddhi Yojana",
+        "category": "Social Welfare",
+        "officialLink": "https://www.indiapost.gov.in/",
+        "applicationMode": "Offline"
+      },
+      {
+        "id": "pmmvy",
+        "name": "Pradhan Mantri Matru Vandana Yojana",
+        "category": "Social Welfare",
+        "officialLink": "https://wcd.nic.in/schemes/pradhan-mantri-matru-vandana-yojana",
+        "applicationMode": "Offline"
+      },
+      {
+        "id": "karnataka-gruha-lakshmi",
+        "name": "Gruha Lakshmi Scheme (Karnataka)",
+        "category": "Women Empowerment",
+        "officialLink": "https://sevasindhu.karnataka.gov.in/",
+        "applicationMode": "Online"
+      },
+      {
+        "id": "ka-shakti",
+        "name": "Shakti Scheme (Karnataka)",
+        "category": "Transport",
+        "officialLink": "https://sevasindhu.karnataka.gov.in/",
+        "applicationMode": "Offline"
+      },
+      {
+        "id": "ka-mathrushree",
+        "name": "Mathrushree Scheme",
+        "category": "Health & Welfare",
+        "officialLink": "https://karnataka.gov.in/",
+        "applicationMode": "Offline"
+      },
+      {
+        "id": "ka-bhagyalakshmi",
+        "name": "Bhagyalakshmi Scheme",
+        "category": "Social Welfare",
+        "officialLink": "https://dwcd.kar.nic.in/",
+        "applicationMode": "Offline"
+      },
+      {
+        "id": "ka-manaswini",
+        "name": "Manaswini Scheme",
+        "category": "Social Security",
+        "officialLink": "https://nadakacheri.karnataka.gov.in/",
+        "applicationMode": "Offline"
+      },
+      {
+        "id": "pm-jay",
+        "name": "Ayushman Bharat (PM-JAY)",
+        "category": "Health",
+        "officialLink": "https://pmjay.gov.in/",
+        "applicationMode": "Both"
+      },
+      {
+        "id": "pm-awas-yojana-urban",
+        "name": "Pradhan Mantri Awas Yojana (PMAY-U)",
+        "category": "Housing",
+        "officialLink": "https://pmay-urban.gov.in/",
+        "applicationMode": "Both"
+      },
+      {
+        "id": "karnataka-anna-bhagya",
+        "name": "Anna Bhagya Scheme",
+        "category": "Food Security",
+        "officialLink": "https://ahara.kar.nic.in/",
+        "applicationMode": "Offline"
+      },
+      {
+        "id": "ka-vidyasiri",
+        "name": "Vidyasiri Scheme",
+        "category": "Education",
+        "officialLink": "https://karepass.cgg.gov.in/",
+        "applicationMode": "Online"
+      },
+      {
+        "id": "pm-jan-aushadhi",
+        "name": "Pradhan Mantri Bhartiya Janaushadhi Pariyojana",
+        "category": "Health",
+        "officialLink": "http://janaushadhi.gov.in/",
+        "applicationMode": "Online"
+      },
+      {
+        "id": "pm-jdy",
+        "name": "Pradhan Mantri Jan Dhan Yojana (PMJDY)",
+        "category": "Finance",
+        "officialLink": "https://pmjdy.gov.in/",
+        "applicationMode": "Offline"
+      },
+      {
+        "id": "pm-jjby",
+        "name": "Pradhan Mantri Jeevan Jyoti Bima Yojana",
+        "category": "Finance",
+        "officialLink": "https://financialservices.gov.in/beta/en/pmjjby",
+        "applicationMode": "Offline"
+      },
+      {
+        "id": "atal-pension",
+        "name": "Atal Pension Yojana (APY)",
+        "category": "Finance",
+        "officialLink": "https://npscra.nsdl.co.in/scheme-details.php",
+        "applicationMode": "Offline"
+      },
+      {
+        "id": "ka-gruha-jyothi",
+        "name": "Gruha Jyothi Scheme (Karnataka)",
+        "category": "Utility Subsidy",
+        "officialLink": "https://sevasindhu.karnataka.gov.in/",
+        "applicationMode": "Online"
+      },
+      {
+        "id": "ka-yuva-nidhi",
+        "name": "Yuva Nidhi Scheme (Karnataka)",
+        "category": "Employment",
+        "officialLink": "https://sevasindhu.karnataka.gov.in/",
+        "applicationMode": "Offline"
+      },
+      {
+        "id": "ka-kaushalya",
+        "name": "Kaushalya Karnataka",
+        "category": "Skill Development",
+        "officialLink": "https://www.kaushalkar.com/",
+        "applicationMode": "Online"
+      },
+      {
+        "id": "pradhan-mantri-surya-ghar-muft-bijli-yojana",
+        "name": "Pradhan Mantri Surya Ghar: Muft Bijli Yojana",
+        "category": "Energy & Infrastructure",
+        "officialLink": "https://pmsuryaghar.gov.in/",
+        "applicationMode": "Online"
       }
-    ]
+    ],
+    "eligibleSchemesCount": 23,
+    "updatedAt": "1/1/2027, 8:04:31 am"
   }
 ]

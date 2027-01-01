@@ -8,10 +8,14 @@ const NOTIF_STORE_KEY = 'gov_nav_notifications';
 const SEEN_HASHES_KEY = 'gov_nav_seen_hashes';
 const POLL_INTERVAL_MS = 5 * 60 * 1000; // Poll every 5 minutes
 
+const HIDDEN_TEST_SCHEME = (item) =>
+    item && (item.schemeId === 'test-scheme' || (item.schemeName || '').toLowerCase() === 'test scheme');
+
 /** Retrieve all stored notifications */
 export function getStoredNotifications() {
     try {
-        return JSON.parse(localStorage.getItem(NOTIF_STORE_KEY) || '[]');
+        const stored = JSON.parse(localStorage.getItem(NOTIF_STORE_KEY) || '[]');
+        return stored.filter(n => n && n.type !== 'portal_live' && !HIDDEN_TEST_SCHEME(n));
     } catch (_) {
         return [];
     }
@@ -112,27 +116,6 @@ async function pollSchemeForUpdates(scheme) {
             }
         });
 
-        // Check portal is newly reachable (once every 30 min window per scheme)
-        const windowKey = hashString(
-            scheme.id + ':status:' + data.httpStatus + ':' +
-            Math.floor(Date.now() / (30 * 60 * 1000))
-        );
-        if (!seenHashes.has(windowKey)) {
-            seenHashes.add(windowKey);
-            newNotifs.push({
-                id: 'notif_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-                type: 'portal_live',
-                schemeId: scheme.id,
-                schemeName: scheme.name,
-                schemeCategory: scheme.category || '',
-                officialLink: scheme.officialLink,
-                title: '🌐 Portal Status Update: ' + scheme.name,
-                body: `Official portal is live & reachable (HTTP ${data.httpStatus}, ${data.latencyMs}ms response). Checked at ${data.fetchedAt}.`,
-                timestamp: new Date().toLocaleString('en-IN'),
-                read: false
-            });
-        }
-
         // Check live benefit updates from the page
         const benefits = data.liveBenefits || [];
         benefits.slice(0, 1).forEach(ben => {
@@ -209,7 +192,7 @@ export async function syncOfficialBulletins(onNewNotifications) {
         const newNotifs = [];
 
         serverNotifs.forEach(sn => {
-            if (!currentIds.has(sn.id)) {
+            if (sn && sn.type !== 'portal_live' && !HIDDEN_TEST_SCHEME(sn) && !currentIds.has(sn.id)) {
                 newNotifs.push({
                     ...sn,
                     read: false

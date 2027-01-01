@@ -1,0 +1,39 @@
+{
+  "name": "GovNavigator AI - Welfare Scheme Portal",
+  "short_name": "GovNav AI",
+  "description": "Discover personalized Indian government welfare schemes, eligibility, documents, and official updates.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0A0C12",
+  "theme_color": "#003366",
+  "categories": ["government", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Find Schemes",
+      "short_name": "Discovery",
+      "url": "/"
+    },
+    {
+      "name": "Admin Console",
+      "short_name": "Admin",
+      "url": "/admin.html"
+    }
+  ]
+}
+
